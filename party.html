@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team 2 召集令｜1/16 阿長家聚餐</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#E9E1D0}
+#wrap{width:1080px;margin:0 auto;transform-origin:top left}
+#holder{margin:0 auto;overflow:hidden}
+a{color:#2E2A25}
+.poke{animation:poke 1.2s ease-in-out infinite}
+.suMask{position:fixed;inset:0;background:rgba(46,42,37,.45);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:16px;box-sizing:border-box}
+.suMask[hidden]{display:none}
+.suSheet{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;background:#F5EEDF;color:#2E2A25;font-family:'LXGW WenKai TC','Kaiti TC','BiauKai','DFKai-SB',serif;border:3px solid #2E2A25;border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:28px 24px 24px;box-shadow:6px 8px 0 rgba(46,42,37,.25);margin-bottom:8px}
+@media (min-height:640px){.suMask{align-items:center}}
+.suSheet h2{margin:0;font-size:30px;line-height:1.3}
+.suSheet h2 span{color:#D4543A}
+.suSub{margin:4px 0 18px;font-size:17px;color:#6B6158}
+.suSheet label,.suLbl{display:block;font-size:18px;margin:14px 0 6px;font-weight:700}
+.suSheet input{font:inherit;font-size:18px;width:100%;box-sizing:border-box;padding:12px 14px;background:#FFFDF7;color:#2E2A25;border:2.5px solid #2E2A25;border-radius:14px 6px 12px 5px/5px 12px 6px 14px;outline:none}
+.suSheet input:focus{border-color:#D4543A;box-shadow:0 0 0 3px rgba(212,84,58,.2)}
+.suChips{display:flex;gap:12px}
+.suChip{flex:1;min-height:52px;font:inherit;font-size:19px;font-weight:700;background:#FFFDF7;color:#2E2A25;border:2.5px solid #2E2A25;border-radius:12px 5px 14px 6px/6px 14px 5px 12px;cursor:pointer}
+.suChip[aria-pressed="true"]{background:#E9B44C}
+.suChip.no[aria-pressed="true"]{background:#D9D0BF}
+.suStep{display:flex;align-items:center;gap:16px}
+.suStep button{width:48px;height:48px;font:inherit;font-size:24px;font-weight:700;background:#FFFDF7;color:#2E2A25;border:2.5px solid #2E2A25;border-radius:50% 45% 52% 48%;cursor:pointer}
+.suStep b{font-size:26px;min-width:28px;text-align:center}
+.suMuted{font-size:16px;color:#6B6158;margin-top:6px}
+.suGo{display:block;width:100%;min-height:56px;margin-top:22px;font:inherit;font-size:22px;font-weight:700;color:#FFFDF7;background:#D4543A;border:3px solid #2E2A25;border-radius:14px 6px 16px 5px/5px 16px 6px 14px;box-shadow:3px 4px 0 #2E2A25;cursor:pointer}
+.suGo:disabled{opacity:.6;cursor:wait}
+.suMsg{min-height:1.4em;margin:12px 0 0;font-size:17px;color:#A33A22;text-align:center}
+.suX{position:absolute;right:12px;top:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer;color:#2E2A25}
+.suDone{text-align:center;padding:10px 0 4px}
+.suDone p{font-size:22px;margin:10px 0 20px;line-height:1.5}
+@keyframes poke{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+<div id="holder"><div id="wrap">
+<div style="position: relative; width: 1080px; height: 1440px; box-sizing: border-box; padding: 84px 96px 64px; background: #F5EEDF; color: #2E2A25; font-family: 'LXGW WenKai TC', 'Kaiti TC', 'BiauKai', 'DFKai-SB', serif; display: flex; flex-direction: column; gap: 28px; overflow: hidden">
+
+<svg aria-hidden="true" width="1080" height="1440" viewBox="0 0 1080 1440" style="position: absolute; left: 0; top: 0; pointer-events: none" fill="none" stroke="#2E2A25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+<path d="M34 40 C 300 32, 760 37, 1046 34 C 1051 400, 1043 960, 1048 1404 C 760 1411, 300 1405, 32 1408 C 37 960, 29 400, 34 40"></path>
+<path d="M30 46 C 40 44, 52 43, 62 44"></path>
+</svg>
+
+<svg aria-hidden="true" width="150" height="150" viewBox="0 0 150 150" style="position: absolute; right: 78px; top: 88px; pointer-events: none" fill="none" stroke="#2E2A25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M72 14 C 74 42, 79 50, 106 54 C 79 59, 74 66, 72 96 C 69 66, 64 59, 38 55 C 64 50, 69 42, 72 14 Z" fill="#E9B44C"></path>
+<path d="M118 92 C 119 104, 121 107, 132 109 C 121 111, 119 114, 118 128 C 116 114, 114 111, 103 109 C 114 107, 116 104, 118 92 Z" fill="#F5EEDF"></path>
+<path d="M30 110 C 31 117, 33 119, 40 120 C 33 121, 31 123, 30 131 C 29 123, 27 121, 20 120 C 27 119, 29 117, 30 110 Z" fill="#D4543A"></path>
+<circle cx="126" cy="30" r="4" fill="#2E2A25"></circle>
+<circle cx="18" cy="70" r="3" fill="#2E2A25"></circle>
+</svg>
+
+<div style="align-self: flex-start; transform: rotate(-3deg); background: rgba(233, 180, 76, 0.55); padding: 8px 30px; font-size: 30px; letter-spacing: 4px; line-height: 1.5">單位聚餐・一起來吃飯</div>
+
+<h1 style="margin: 0; font-weight: 700; line-height: 1; display: flex; flex-direction: column; gap: 6px">
+<span style="align-self: flex-start; display: inline-block; font-family: 'Caveat Brush', 'LXGW WenKai TC', cursive; font-weight: 400; font-size: 128px; transform: rotate(-4deg); transform-origin: left center">Team 2</span>
+<span style="position: relative; align-self: flex-start; display: inline-block; font-size: 180px; letter-spacing: 8px; padding: 0 10px; color: #D4543A">
+<svg aria-hidden="true" viewBox="0 0 600 60" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 8px; width: 100%; height: 60px; z-index: 0" fill="none" stroke="#E9B44C" stroke-linecap="round">
+<path d="M8 36 C 120 22, 260 30, 380 25 S 560 19, 592 29" stroke-width="22" opacity="0.85"></path>
+<path d="M30 50 C 160 41, 330 47, 470 40 S 570 38, 586 44" stroke-width="9" opacity="0.85"></path>
+</svg>
+<span style="position: relative; z-index: 1">召集令</span>
+</span>
+</h1>
+
+<div style="display: flex; align-items: center; gap: 32px">
+<p style="flex: 1; margin: 0; font-size: 36px; line-height: 1.6"><span style="display: block">忙了一整年，辛苦大家了！<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" style="display: inline-block; vertical-align: -8px; margin-left: 8px" fill="none" stroke="#2E2A25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 33 C 8 25, 4 17, 9 11 C 13 7, 18 9, 20 14 C 22 9, 28 7, 32 11 C 36 17, 31 25, 20 33 Z" fill="#D4543A"></path><path d="M10 15 C 11 13, 13 12, 15 12" stroke="#FFFDF7" stroke-width="2"></path></svg></span><span style="display: block">這一晚不排程、不交班，</span><span style="display: block">只負責吃飽、喝足、<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" style="display: inline-block; vertical-align: -8px; margin-left: 8px" fill="none" stroke="#2E2A25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 13 L 13 35 C 18 36, 23 36, 27 35 L 29 13 Z" fill="#F2D79A"></path><path d="M9 13 C 16 11, 24 11, 31 13"></path><path d="M22 12 L 26 2"></path><circle cx="16" cy="30" r="1.8" fill="#2E2A25" stroke="none"></circle><circle cx="21" cy="31" r="1.8" fill="#2E2A25" stroke="none"></circle><circle cx="25" cy="29" r="1.8" fill="#2E2A25" stroke="none"></circle></svg></span><span style="display: block">笑到肚子痛！<svg aria-hidden="true" width="40" height="40" viewBox="0 0 40 40" style="display: inline-block; vertical-align: -8px; margin-left: 8px" fill="none" stroke="#2E2A25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 C 30 4, 36 11, 36 20 C 36 30, 29 36, 20 36 C 10 36, 4 29, 4 20 C 4 11, 11 4, 22 5" fill="#E9B44C"></path><path d="M11 17 C 13 14, 16 14, 17 17"></path><path d="M23 17 C 25 14, 28 14, 29 17"></path><path d="M12 22 C 15 31, 25 31, 28 22 Z" fill="#D4543A"></path></svg></span><span style="display: block">阿長家的門已經為你打開～</span></p>
+<svg role="img" aria-label="手繪火鍋" width="300" height="280" viewBox="0 0 300 280" style="flex: none" fill="none" stroke="#2E2A25" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M112 72 c -14 -14, 14 -24, 0 -40 s 12 -22, 2 -30" stroke-width="4"></path>
+<path d="M150 66 c -14 -16, 16 -26, 2 -44 s 12 -18, 4 -28" stroke-width="4"></path>
+<path d="M188 72 c -12 -14, 14 -24, 0 -40 s 12 -20, 2 -28" stroke-width="4"></path>
+<path d="M54 130 C 58 198, 98 238, 156 238 C 216 238, 254 198, 258 130 Z" fill="#D4543A" stroke="none" opacity="0.9"></path>
+<path d="M46 124 C 50 192, 92 232, 150 232 C 210 233, 248 190, 252 122"></path>
+<path d="M46 142 c -22 -2, -30 18, -8 24"></path>
+<path d="M252 140 c 22 -2, 30 18, 8 24"></path>
+<circle cx="98" cy="108" r="14" fill="#FFFDF7"></circle>
+<circle cx="128" cy="102" r="12" fill="#E9B44C"></circle>
+<path d="M150 112 c 8 -22, 40 -24, 46 -2 c -8 -8, -22 -6, -26 6" fill="#FFFDF7"></path>
+<path d="M206 112 c 6 -22, 30 -28, 40 -20 c -8 16, -24 24, -40 20 z" fill="#8DB580"></path>
+<path d="M34 120 C 100 112, 200 110, 266 118"></path>
+<path d="M40 127 C 110 121, 190 121, 260 125" stroke-width="3"></path>
+<path d="M236 26 L 170 110" stroke-width="6"></path>
+<path d="M258 36 L 184 114" stroke-width="6"></path>
+<path d="M76 256 C 124 266, 190 266, 232 254" stroke-width="4" opacity="0.5"></path>
+</svg>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px">
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 18px; background: #FFFDF7; border: 3px solid #2E2A25; border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px; transform: rotate(-1.5deg)">
+<svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#2E2A25" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 16 C 22 14, 40 14, 51 16 L 50 50 C 38 52, 22 52, 11 50 Z"></path>
+<path d="M11 26 C 24 25, 38 25, 50 26"></path>
+<path d="M20 9 L 21 20"></path>
+<path d="M40 9 L 40 20"></path>
+<circle cx="22" cy="36" r="1.5" fill="#2E2A25"></circle>
+<circle cx="31" cy="36" r="1.5" fill="#2E2A25"></circle>
+<circle cx="40" cy="36" r="1.5" fill="#2E2A25"></circle>
+<circle cx="22" cy="44" r="1.5" fill="#2E2A25"></circle>
+</svg>
+<div style="font-size: 26px; color: #6B6158; letter-spacing: 6px">日期</div>
+<div style="position: relative; display: inline-block; padding: 0 10px; font-family: 'Caveat Brush', cursive; font-size: 76px; line-height: 1.1">
+<svg aria-hidden="true" viewBox="0 0 200 110" preserveAspectRatio="none" style="position: absolute; left: -20px; top: -8px; width: calc(100% + 40px); height: calc(100% + 16px)" fill="none" stroke="#D4543A" stroke-linecap="round">
+<path d="M30 20 C 80 2, 170 8, 186 46 C 198 86, 120 104, 64 98 C 16 92, 4 58, 20 34 C 30 20, 60 12, 96 10" stroke-width="4" vector-effect="non-scaling-stroke"></path>
+</svg>
+<span style="position: relative">1/16</span>
+</div>
+<div style="font-size: 28px; line-height: 1.5">星期六</div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 18px; background: #FFFDF7; border: 3px solid #2E2A25; border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px; transform: rotate(1deg)">
+<svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#2E2A25" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 8 C 44 8, 53 18, 52 31 C 51 45, 41 53, 29 52 C 16 51, 8 42, 8 30 C 9 17, 18 9, 33 9"></path>
+<path d="M30 17 L 30 31 L 40 37"></path>
+</svg>
+<div style="font-size: 26px; color: #6B6158; letter-spacing: 6px">時間</div>
+<div style="font-family: 'Caveat Brush', cursive; font-size: 76px; line-height: 1.1">17:00</div>
+<div style="font-size: 28px; line-height: 1.5">傍晚五點集合</div>
+</div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 18px; background: #FFFDF7; border: 3px solid #2E2A25; border-radius: 225px 15px 255px 15px / 15px 255px 15px 225px; transform: rotate(-0.8deg)">
+<svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#2E2A25" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 30 L 30 10 L 52 29"></path>
+<path d="M14 25 L 15 51 C 25 52, 36 52, 46 51 L 46 25"></path>
+<path d="M25 51 L 25 38 L 35 38 L 35 51"></path>
+<path d="M41 13 L 41 21"></path>
+</svg>
+<div style="font-size: 26px; color: #6B6158; letter-spacing: 6px">地點</div>
+<div style="font-size: 64px; font-weight: 700; line-height: 1.3; letter-spacing: 4px">阿長家</div>
+<div style="font-size: 28px; line-height: 1.5">菜已經在等你切</div>
+</div>
+
+</div>
+
+<div style="margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 30px; line-height: 1.4">帶著好胃口來就好！</div>
+<div style="font-size: 28px; line-height: 1.4; color: #6B6158">— 阿長 等你來吃飯</div>
+</div>
+<div style="display: flex; align-items: center; gap: 24px; flex: none">
+<a href="#signup" class="openSignup" style="display: inline-flex; align-items: center; gap: 10px; font-size: 34px; font-weight: 700; line-height: 1.3; color: #2E2A25; text-decoration: none"><svg class="poke" aria-hidden="true" width="72" height="48" viewBox="0 0 66 44" fill="none" stroke="#2E2A25" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M10 14 L 14 14 C 18 10, 22 8, 26 9 L 52 9 C 57 9, 57 16, 52 16 L 34 16 C 36 17, 37 20, 36 22 C 39 23, 40 27, 38 29 C 41 30, 41 35, 38 36 C 39 39, 37 42, 33 42 L 20 42 C 16 42, 14 39, 13 37 L 10 37" fill="#FFFDF7"></path><path d="M34 16 C 30 16, 27 18, 27 21"></path><path d="M36 22 L 28 22"></path><path d="M38 29 L 29 29"></path><path d="M38 36 L 30 36"></path><path d="M2 11 C 5 10, 8 10, 11 11 L 11 39 C 8 40, 5 40, 2 39 Z" fill="#D4543A"></path><path d="M58 4 L 61 1"></path><path d="M60 12 L 64 12"></path><path d="M58 20 L 61 23"></path></svg><span style="text-decoration: underline; text-decoration-color: #E9B44C; text-decoration-thickness: 4px; text-underline-offset: 6px">報名連結</span></a>
+<div style="position: relative; flex: none; padding: 12px; background: #FFFDF7; border: 3px solid #2E2A25; border-radius: 12px 6px 14px 5px / 5px 14px 6px 12px; transform: rotate(2deg)">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: -18px; width: 96px; height: 30px; margin-left: -48px; background: rgba(233, 180, 76, 0.6); transform: rotate(-4deg)"></div>
+<a href="#signup" class="openSignup" style="display: block"><svg role="img" aria-label="報名 QR code" width="168" height="168" viewBox="0 0 33 33" shape-rendering="crispEdges" style="display: block"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM23 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM29 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM16 1h1v1h-1zM17 1h1v1h-1zM20 1h1v1h-1zM21 1h1v1h-1zM23 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM24 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM29 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM18 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM29 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM23 7h1v1h-1zM24 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM29 9h1v1h-1zM30 9h1v1h-1zM32 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM21 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM32 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM15 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM32 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM30 13h1v1h-1zM31 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM29 15h1v1h-1zM30 15h1v1h-1zM1 16h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM28 16h1v1h-1zM30 16h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM29 17h1v1h-1zM32 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM32 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM0 21h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM10 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM3 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM29 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM1 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM24 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM19 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM0 26h1v1h-1zM1 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM22 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM30 27h1v1h-1zM0 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM0 29h1v1h-1zM2 29h1v1h-1zM3 29h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM16 29h1v1h-1zM17 29h1v1h-1zM20 29h1v1h-1zM22 29h1v1h-1zM24 29h1v1h-1zM27 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM9 30h1v1h-1zM10 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM23 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM11 31h1v1h-1zM12 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM27 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM0 32h1v1h-1zM1 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM21 32h1v1h-1zM22 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1z" fill="#2E2A25"></path></svg></a>
+</div>
+</div>
+</div>
+
+</div>
+</div></div>
+
+<div class="suMask" id="suMask" hidden>
+<div class="suSheet" role="dialog" aria-modal="true" aria-labelledby="suTitle">
+<button type="button" class="suX" id="suX" aria-label="關閉"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 4 C 8 9, 13 13, 19 19"></path><path d="M19 3 C 13 9, 9 13, 3 19"></path></svg></button>
+<h2 id="suTitle">Team 2 <span>召集令</span> 報名</h2>
+<p class="suSub">1/16（六）17:00・阿長家</p>
+<div id="suForm">
+<label for="suName">你的名字</label>
+<input id="suName" autocomplete="name" placeholder="例如：小美">
+<div class="suLbl" id="suQ">會來嗎？</div>
+<div class="suChips" role="group" aria-labelledby="suQ">
+<button type="button" class="suChip" data-v="參加" aria-pressed="false">我會到！</button>
+<button type="button" class="suChip no" data-v="不參加" aria-pressed="false">這次不行</button>
+</div>
+<div id="suExtraBox" hidden>
+<div class="suLbl">有帶人一起來嗎？</div>
+<div class="suStep"><button type="button" id="suM" aria-label="少一位">－</button><b id="suN">0</b><button type="button" id="suP" aria-label="多一位">＋</button></div>
+<div class="suMuted" id="suTotal">含自己共 1 人</div>
+</div>
+<label for="suNote">備註（選填）</label>
+<input id="suNote" placeholder="例如：會晚到、不吃牛">
+<button type="button" class="suGo" id="suGo">送出報名</button>
+<p class="suMsg" id="suMsg" role="status"></p>
+</div>
+<div class="suDone" id="suDone" hidden>
+<svg aria-hidden="true" width="90" height="90" viewBox="0 0 40 40" fill="none" stroke="#2E2A25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4 C 30 4, 36 11, 36 20 C 36 30, 29 36, 20 36 C 10 36, 4 29, 4 20 C 4 11, 11 4, 22 5" fill="#E9B44C"></path><path d="M11 17 C 13 14, 16 14, 17 17"></path><path d="M23 17 C 25 14, 28 14, 29 17"></path><path d="M12 22 C 15 31, 25 31, 28 22 Z" fill="#D4543A"></path></svg>
+<p id="suDoneText">收到了！</p>
+<button type="button" class="suGo" id="suClose">好的</button>
+</div>
+</div>
+</div>
+<script>
+function fit(){var w=Math.min(window.innerWidth,1080),s=w/1080,wr=document.getElementById('wrap'),h=document.getElementById('holder');wr.style.transform='scale('+s+')';h.style.width=w+'px';h.style.height=(1440*s)+'px';}
+window.addEventListener('resize',fit);fit();
+</script>
+
+<script>
+(function(){
+var API_URL='https://script.google.com/macros/s/AKfycbzRg5iKm7bol2qC8NPhjt7IPDwhE4eu0UldLAveo2s2AQQ1fgdMTVkNFTiSuPA0CEheDQ/exec';
+var $=function(id){return document.getElementById(id)};
+var round=null,data=null,choice='',extra=0,lastFocus=null;
+function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function uid(p){return p+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function msg(t){$('suMsg').textContent=t||''}
+async function load(){
+  var r=await fetch(API_URL+'?t='+Date.now()); var j=await r.json();
+  if(!j.ok) throw new Error(j.error||'讀取失敗');
+  data=j; var cfg=j.config||{}, stores=cfg.stores||[];
+  var rounds=Array.isArray(cfg.rounds)?cfg.rounds:(cfg.round&&cfg.round.id?[cfg.round]:[]);
+  var st=function(x){return stores.find(function(s){return s.id===x.storeId})};
+  var ok=rounds.filter(function(x){var s=st(x);return x.open&&s&&s.type==='signup'&&!(x.deadline&&new Date()>new Date(x.deadline))});
+  round=ok.find(function(x){return /team\s*2|聚餐/i.test((x.title||'')+' '+st(x).name)})||ok[0]||null;
+}
+function draw(){
+  document.querySelectorAll('.suChip').forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.v===choice))});
+  $('suExtraBox').hidden=choice!=='參加';
+  $('suN').textContent=extra; $('suTotal').textContent='含自己共 '+(1+extra)+' 人';
+}
+function open(e){
+  if(e) e.preventDefault();
+  lastFocus=document.activeElement;
+  $('suForm').hidden=false; $('suDone').hidden=true; msg('');
+  if(!$('suName').value) $('suName').value=lsGet('od_name','')||'';
+  $('suMask').hidden=false; document.body.style.overflow='hidden';
+  setTimeout(function(){$('suName').focus()},50);
+  load().then(function(){ if(!round) msg('報名還沒開放，請稍後再試'); })
+        .catch(function(){ msg('網路連線不穩，送出時會再試一次'); });
+}
+function close(){
+  $('suMask').hidden=true; document.body.style.overflow='';
+  if(location.hash==='#signup') history.replaceState(null,'',location.pathname+location.search);
+  if(lastFocus) lastFocus.focus();
+}
+async function post(action,d){
+  var r=await fetch(API_URL,{method:'POST',body:JSON.stringify(Object.assign({action:action,pw:''},d))});
+  var j=await r.json(); if(!j.ok) throw new Error(j.error||'送出失敗'); return j;
+}
+async function submit(){
+  var name=$('suName').value.trim();
+  if(!name){msg('請先填你的名字');$('suName').focus();return}
+  if(!choice){msg('請選「我會到」或「這次不行」');return}
+  var btn=$('suGo'); btn.disabled=true; btn.textContent='送出中…'; msg('');
+  try{
+    if(!round) await load();
+    if(!round) throw new Error('報名還沒開放或已經截止');
+    var go=choice==='參加';
+    var order={id:uid('o'),roundId:round.id,time:new Date().toISOString(),name:name,
+      items:[{name:choice,qty:go?1+extra:0,extra:go?extra:0,price:0,note:$('suNote').value.trim()}],
+      total:0,paid:false,token:uid('t')};
+    var mine=lsGet('od_mine',{});
+    var old=(data&&data.orders||[]).filter(function(o){return o.roundId===round.id&&mine[o.id]&&o.name===name});
+    for(var i=0;i<old.length;i++){ try{await post('deleteOrder',{id:old[i].id,token:mine[old[i].id]})}catch(e){} }
+    await post('addOrder',{order:order});
+    mine[order.id]=order.token; lsSet('od_mine',mine); lsSet('od_name',name);
+    $('suDoneText').textContent=go?('報名成功！'+(extra?'（含同行共 '+(1+extra)+' 人）':'')+' 1/16 阿長家見～'):'收到了，下次一起吃！';
+    $('suForm').hidden=true; $('suDone').hidden=false; $('suClose').focus();
+    choice=''; extra=0; $('suNote').value=''; draw();
+  }catch(e){ msg('送出失敗：'+e.message) }
+  btn.disabled=false; btn.textContent='送出報名';
+}
+document.querySelectorAll('.openSignup').forEach(function(a){a.addEventListener('click',open)});
+document.querySelectorAll('.suChip').forEach(function(c){c.addEventListener('click',function(){choice=c.dataset.v;draw();msg('')})});
+$('suM').onclick=function(){extra=Math.max(0,extra-1);draw()};
+$('suP').onclick=function(){extra=Math.min(20,extra+1);draw()};
+$('suGo').onclick=submit; $('suX').onclick=close; $('suClose').onclick=close;
+$('suMask').addEventListener('click',function(e){if(e.target.id==='suMask')close()});
+$('suMask').addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+draw();
+if(location.hash==='#signup') open();
+})();
+</script>
+</body>
+</html>
