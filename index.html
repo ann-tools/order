@@ -152,6 +152,7 @@
   .manual{display:block;width:100%;margin:18px 0 6px;padding:16px;border:2px dashed var(--tea);border-radius:var(--radius);background:var(--accent-soft);color:var(--brown);font:inherit;font-size:15px;cursor:pointer}
   .manual b{font-weight:700}
   .ocrmsg{background:var(--accent-soft);color:var(--brown);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:8px}
+  .chips.big .chip{font-size:17px;padding:12px 22px}
   .rtabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding:2px}
   .rtab{flex:none;font-family:var(--round);font-size:16px;border:2px solid var(--line);background:var(--card);color:var(--brown);border-radius:16px;padding:9px 16px;cursor:pointer;text-align:left;box-shadow:var(--shadow)}
   .rtab small{display:block;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;font-size:11px;color:var(--muted)}
@@ -185,6 +186,21 @@
       <input id="myName" placeholder="例如：Ann" maxlength="20">
     </div>
     <div id="itemsArea"></div>
+    <div class="card hidden" id="signupCard">
+      <h2>📝 我要報名</h2>
+      <div class="chips big" id="suChoice">
+        <button class="chip" data-v="參加">✅ 參加</button>
+        <button class="chip" data-v="不參加">❌ 不參加</button>
+      </div>
+      <div id="suExtra" class="hidden">
+        <label class="f">同行人數 <span class="muted">（帶家人或朋友，不含自己；沒有就 0）</span></label>
+        <div class="qty" style="display:inline-flex"><button id="suM">−</button><span id="suN">0</span><button id="suP">＋</button></div>
+        <div class="muted" id="suTotal" style="margin-top:6px"></div>
+      </div>
+      <label class="f">備註 <span class="muted">（可留空，例如：家人茹素、會晚到）</span></label>
+      <input id="suNote" maxlength="80">
+      <div style="margin-top:16px;text-align:right"><button class="btn" id="suGo">送出報名</button></div>
+    </div>
     <div class="card manualrow hidden" id="manualRow">
       <div class="row" style="align-items:flex-end;flex-wrap:nowrap">
         <div style="flex:2;min-width:0"><label class="f" style="margin-top:0">品名</label><input id="mName" maxlength="30" placeholder="例如：珍珠奶茶"></div>
@@ -202,23 +218,24 @@
       <div id="statsTitle" style="font-weight:700"></div>
       <div class="row">
         <button class="btn ghost sm" id="btnRefresh">↻ 重新整理</button>
-        <button class="btn sm" id="btnCopy">複製訂單文字</button>
+        <button class="btn sm" id="btnCopy">複製文字</button>
       </div>
     </div>
-    <div class="kpis">
+    <div id="signupStats" class="hidden"></div>
+    <div class="kpis moneyOnly">
       <div class="kpi"><div class="e">🙋</div><div class="v" id="kPeople">0</div><div class="l">訂購人數</div></div>
       <div class="kpi"><div class="e">🥤</div><div class="v" id="kQty">0</div><div class="l">總杯數／份數</div></div>
       <div class="kpi main"><div class="e">💰</div><div class="v" id="kTotal">$0</div><div class="l">總金額</div></div>
     </div>
-    <div class="card">
+    <div class="card moneyOnly">
       <h2>品項彙總 <span class="muted">（給店家用）</span></h2>
       <div id="sumByItem"></div>
     </div>
-    <div class="card">
+    <div class="card moneyOnly">
       <h2>每人金額</h2>
       <div id="sumByPerson"></div>
     </div>
-    <div id="sumAll"></div>
+    <div id="sumAll" class="moneyOnly"></div>
   </section>
 
   <!-- ========== 後台 ========== -->
@@ -234,7 +251,7 @@
 
       <div class="row" style="justify-content:space-between;margin:6px 4px 12px">
         <h2 style="margin:0;font-family:var(--round);font-weight:400;color:var(--brown)">店家菜單</h2>
-        <button class="btn sm" id="btnAddStore">＋ 新增店家</button>
+        <button class="btn sm" id="btnAddStore">＋ 新增店家／報名</button>
       </div>
       <p class="muted" style="margin:-4px 4px 12px">點店家卡片上的「開團」，大家就會在點餐頁看到這間的菜單照片。</p>
       <div class="stores" id="storeList"></div>
@@ -352,7 +369,8 @@ function isOpen(r){
   return true;
 }
 const roundOpen = () => isOpen(R());
-const roundLabel = r => { const s = storeOf(r); return s ? `${s.type==='drink'?'🧋':'🍱'} ${s.name}` : '（店家已刪除）'; };
+const typeEmoji = t => t==='drink' ? '🧋' : t==='signup' ? '📝' : '🍱';
+const roundLabel = r => { const s = storeOf(r); return s ? `${typeEmoji(s.type)} ${s.name}` : '（店家已刪除）'; };
 /* 有兩團以上時，在點餐頁／統計頁上方顯示切換按鈕 */
 function renderRoundTabs(el){
   const rs = config.rounds;
@@ -439,16 +457,16 @@ function renderOrder(){
   renderRoundTabs($('#roundTabs'));
   if(!st || !R().id){
     b.innerHTML = `<div class="shop closed"><div class="awning"></div><div class="in"><b>還沒開團</b><div class="muted">請管理者到「後台」選一間店開團 🙏</div></div></div>`;
-    $('#photoArea').innerHTML = ''; photoKey = ''; $('#itemsArea').innerHTML = ''; $('#manualRow').classList.add('hidden');
+    $('#photoArea').innerHTML = ''; photoKey = ''; $('#itemsArea').innerHTML = ''; $('#manualRow').classList.add('hidden'); $('#signupCard').classList.add('hidden');
     $('#nameCard').classList.add('hidden'); renderMine(); return;
   }
   const cnt = new Set(orders.map(o=>o.name)).size;
   b.innerHTML = `<div class="shop ${open?'':'closed'}"><div class="awning"></div><div class="in">
       <div class="row" style="justify-content:space-between">
-        <b>${st.type==='drink'?'🧋':'🍱'} ${esc(st.name)}</b>
-        <span class="pill ${open?'':'closed'}">${open?'● 點餐中':'已結單'}</span>
+        <b>${typeEmoji(st.type)} ${esc(st.name)}</b>
+        <span class="pill ${open?'':'closed'}">${open?(st.type==='signup'?'● 報名中':'● 點餐中'):(st.type==='signup'?'已截止':'已結單')}</span>
       </div>
-      <div class="muted" style="margin-top:6px">${[esc(R().title||''), R().deadline?'⏰ '+fmtDeadline(R().deadline)+' 截止':'', `已經有 ${cnt} 人點了`].filter(Boolean).join('　·　')}</div>
+      <div class="muted" style="margin-top:6px">${[esc(R().title||''), R().deadline?'⏰ '+fmtDeadline(R().deadline)+' 截止':'', st.type==='signup'?`已經有 ${cnt} 人填了`:`已經有 ${cnt} 人點了`].filter(Boolean).join('　·　')}</div>
     </div></div>`;
 
   // 菜單照片（有變才重畫，避免閃爍）
@@ -464,6 +482,11 @@ function renderOrder(){
   }
 
   $('#nameCard').classList.toggle('hidden', !open);
+  $('#signupCard').classList.toggle('hidden', !(open && st.type==='signup'));
+  if(st.type==='signup'){
+    $('#itemsArea').innerHTML = ''; $('#manualRow').classList.add('hidden');
+    renderMine(); return;
+  }
 
   // 品項按鈕：菜單辨識出的品項 + 大家點過但不在菜單上的
   const count = new Map();
@@ -500,8 +523,9 @@ function openSheet(it){
   const sel = {size:'', sugar:'', ice:'', rice:'', qty:1};
   if(st.type==='drink'){
     sel.size = it && it.priceL && !it.price ? '大杯' : '中杯';
-    sel.sugar = (st.sugar||[])[0]||''; sel.ice = (st.ice||[])[0]||'';
-  } else sel.rice = (st.rice||[])[0]||'';
+    // 甜度、冰塊不預設，讓大家自己選
+  }
+  // 飯量不預設；不選就是不需要（例如水餃、麵）
   const hasTwo = it && it.price && it.priceL;
   const typed = it && it.manual;   // 從「品名／價格」欄位打的
   const unit = () => manual ? (Number($('#sxPrice').value)||0) : (sel.size==='大杯' && it.priceL ? it.priceL : (it.price || it.priceL));
@@ -517,7 +541,7 @@ function openSheet(it){
         <div style="flex:2;min-width:140px"><label class="f">品名</label><input id="sxName" maxlength="30" placeholder="${st.type==='drink'?'例如：珍珠奶茶':'例如：排骨便當'}"></div>
         <div style="flex:1;min-width:80px"><label class="f">單價</label><input id="sxPrice" type="number" inputmode="numeric" placeholder="$"></div></div>` : ''}
     ${st.type==='drink' && (manual || hasTwo || typed) ? chipRow('size', ['中杯','大杯'], '尺寸') : ''}
-    ${st.type==='drink' ? chipRow('sugar', st.sugar, '甜度') + chipRow('ice', st.ice, '冰塊') : chipRow('rice', st.rice, '飯量')}
+    ${st.type==='drink' ? chipRow('sugar', st.sugar, '甜度') + chipRow('ice', st.ice, '冰塊') : chipRow('rice', st.rice, '飯量 <span class="muted">（不需要就不用選）</span>')}
     <div class="sec"><div>備註 <span class="muted">（可留空，例如：加珍珠、不要香菜）</span></div><input id="selNote" maxlength="60"></div>
     <div class="sec row" style="justify-content:space-between">
       <div class="qty"><button id="qm">−</button><span id="qv">1</span><button id="qp">＋</button></div>
@@ -528,8 +552,10 @@ function openSheet(it){
   upd();
   s.querySelectorAll('.chips').forEach(row => row.onclick = e => {
     const b = e.target.closest('.chip'); if(!b) return;
-    sel[row.dataset.key] = b.dataset.v;
-    row.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c===b));
+    const k = row.dataset.key;
+    // 再點一次已選的 → 取消（尺寸除外）
+    sel[k] = (sel[k]===b.dataset.v && k!=='size') ? '' : b.dataset.v;
+    row.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.v===sel[k]));
     upd();
   });
   if(manual){
@@ -540,6 +566,8 @@ function openSheet(it){
   $('#qp').onclick = () => { sel.qty = Math.min(20, sel.qty+1); $('#qv').textContent = sel.qty; upd(); };
   $('#closeSheet').onclick = closeSheet;
   $('#addCart').onclick = () => {
+    if(st.type==='drink' && (st.sugar||[]).length && !sel.sugar){ toast('請選甜度'); return; }
+    if(st.type==='drink' && (st.ice||[]).length && !sel.ice){ toast('請選冰塊'); return; }
     const name = manual ? $('#sxName').value.trim() : it.name;
     const price = unit();
     if(!name){ toast('請填品名'); $('#sxName').focus(); return; }
@@ -655,16 +683,52 @@ function renderMine(){
   const list = allOrders.filter(o => mine[o.id]);
   if(!list.length){ $('#myOrders').innerHTML=''; return; }
   const rOf = o => config.rounds.find(r=>r.id===o.roundId);
-  $('#myOrders').innerHTML = `<div class="card"><h2>✅ 我已送出的訂單</h2>` +
+  $('#myOrders').innerHTML = `<div class="card"><h2>✅ 我已送出的</h2>` +
     list.map(o=>{ const open = isOpen(rOf(o)); return `<div class="line"><div><b>${esc(o.name)}</b> <span class="tag">${esc(roundLabel(rOf(o)||{}))}</span>
-      ${o.items.map(c=>`<div class="d">${esc(c.name)} × ${c.qty}　${esc(optText(c))}</div>`).join('')}</div>
-      <div class="row"><span class="num">${money(o.total)}</span>${open?`<button class="btn ghost sm" data-del="${o.id}">取消</button>`:''}</div></div>`; }).join('') + `</div>`;
+      ${o.items.map(c=> storeOf(rOf(o)||{})?.type==='signup'
+          ? `<div class="d">${c.name==='參加'?'✅ 參加'+(c.extra?`（含同行共 ${c.qty} 人）`:''):'❌ 不參加'}${c.note?'　'+esc(c.note):''}</div>`
+          : `<div class="d">${esc(c.name)} × ${c.qty}　${esc(optText(c))}</div>`).join('')}</div>
+      <div class="row">${storeOf(rOf(o)||{})?.type==='signup'?'':`<span class="num">${money(o.total)}</span>`}${open?`<button class="btn ghost sm" data-del="${o.id}">取消</button>`:''}</div></div>`; }).join('') + `</div>`;
   $('#myOrders').querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
     if(!confirm('確定取消這筆訂單？')) return;
     try{ await apiPost('deleteOrder', {id:b.dataset.del, token: mine[b.dataset.del]}); toast('已取消'); await refresh(); }
     catch(e){ toast(e.message) }
   });
 }
+
+/* ---------- 報名 ---------- */
+const su = {choice:'', extra:0};
+function drawSignup(){
+  $('#suChoice').querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.v===su.choice));
+  $('#suExtra').classList.toggle('hidden', su.choice!=='參加');
+  $('#suN').textContent = su.extra;
+  $('#suTotal').textContent = `含自己共 ${1+su.extra} 人`;
+}
+$('#suChoice').onclick = e => { const b = e.target.closest('.chip'); if(!b) return; su.choice = b.dataset.v; drawSignup(); };
+$('#suM').onclick = () => { su.extra = Math.max(0, su.extra-1); drawSignup(); };
+$('#suP').onclick = () => { su.extra = Math.min(20, su.extra+1); drawSignup(); };
+$('#suGo').onclick = async () => {
+  const name = $('#myName').value.trim();
+  if(!name){ toast('請先填你的名字'); $('#myName').focus(); $('#myName').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  if(!su.choice){ toast('請選「參加」或「不參加」'); return; }
+  if(!roundOpen()){ toast('報名已經截止了'); return; }
+  const go = su.choice==='參加';
+  const order = {id:uid('o'), roundId:curRoundId, time:new Date().toISOString(), name,
+    items:[{name:su.choice, qty: go ? 1+su.extra : 0, extra: go ? su.extra : 0, price:0, note:$('#suNote').value.trim()}],
+    total:0, paid:false, token:uid('t')};
+  const btn = $('#suGo'); btn.disabled = true; btn.textContent = '送出中…';
+  try{
+    // 同一台裝置、同一個名字重填 → 取代舊的
+    const mine = lsGet(LS.mine, {});
+    for(const o of orders.filter(o => mine[o.id] && o.name===name)) await apiPost('deleteOrder', {id:o.id, token:mine[o.id]});
+    await apiPost('addOrder', {order});
+    mine[order.id] = order.token; lsSet(LS.mine, mine); lsSet(LS.name, name);
+    su.choice = ''; su.extra = 0; $('#suNote').value = ''; drawSignup();
+    toast(go ? '報名成功 ✓' : '已送出 ✓');
+    await refresh();
+  }catch(e){ toast('送出失敗：'+e.message, 3000) }
+  btn.disabled = false; btn.textContent = '送出報名';
+};
 
 $('#mGo').onclick = () => {
   const name = $('#mName').value.trim(), price = Number($('#mPrice').value);
@@ -696,6 +760,10 @@ function renderStats(){
   const st = curStore();
   renderRoundTabs($('#statsTabs'));
   $('#statsTitle').textContent = st ? `${st.name}${R().title?'｜'+R().title:''}` : '尚未開團';
+  const isSu = st && st.type==='signup';
+  document.querySelectorAll('.moneyOnly').forEach(el => el.classList.toggle('hidden', isSu));
+  $('#signupStats').classList.toggle('hidden', !isSu);
+  if(isSu){ renderSignupStats(st); return; }
   const people = new Set(orders.map(o=>o.name));
   let qty = 0, total = 0;
   const byItem = new Map();
@@ -734,9 +802,9 @@ function renderStats(){
 
   // 同時好幾團時：每人全部加起來要付多少
   const allBox = $('#sumAll');
-  if(config.rounds.length > 1 && allOrders.length){
+  if(config.rounds.filter(r => storeOf(r)?.type!=='signup').length > 1 && allOrders.length){
     const m = new Map();
-    allOrders.forEach(o => { const g = m.get(o.name) || {amt:0, parts:{}}; g.amt += o.total;
+    allOrders.filter(o => storeOf(config.rounds.find(r=>r.id===o.roundId)||{})?.type!=='signup').forEach(o => { const g = m.get(o.name) || {amt:0, parts:{}}; g.amt += o.total;
       const lb = roundLabel(config.rounds.find(r=>r.id===o.roundId)||{}); g.parts[lb] = (g.parts[lb]||0) + o.total; m.set(o.name, g); });
     const grand = [...m.values()].reduce((a,g)=>a+g.amt,0);
     allBox.innerHTML = `<div class="card"><h2>所有團合計 <span class="muted">（每人總共要付）</span></h2><table>
@@ -756,9 +824,45 @@ function renderStats(){
   });
 }
 
+function renderSignupStats(st){
+  const yes = [], no = [];
+  orders.forEach(o => { const c = o.items[0] || {}; (c.name==='參加' ? yes : no).push({name:o.name, n:c.qty||1, extra:c.extra||0, note:c.note||'', id:o.id}); });
+  const head = yes.reduce((a,p)=>a+p.n, 0);
+  const filled = new Set(orders.map(o=>o.name));
+  const roster = (st.roster||[]).filter(Boolean);
+  const notYet = roster.filter(n => !filled.has(n));
+  const row = (p, isYes) => `<tr><td><b>${esc(p.name)}</b></td><td>${isYes?(p.extra?`+${p.extra} 位同行`:'本人'):''}${p.note?`<div class="muted">${esc(p.note)}</div>`:''}</td>
+      ${isYes?`<td class="r num"><b>${p.n}</b></td>`:''}<td class="r">${isAdmin?`<button class="btn ghost sm" data-delsu="${p.id}">✕</button>`:''}</td></tr>`;
+  $('#signupStats').innerHTML = `
+    <div class="kpis">
+      <div class="kpi main"><div class="e">👨‍👩‍👧</div><div class="v">${head}</div><div class="l">參加總人數（含同行）</div></div>
+      <div class="kpi"><div class="e">✅</div><div class="v">${yes.length}</div><div class="l">報名參加</div></div>
+      <div class="kpi"><div class="e">❌</div><div class="v">${no.length}</div><div class="l">不參加</div></div>
+    </div>
+    <div class="card"><h2>✅ 參加名單</h2>${yes.length?`<table><tr><th>姓名</th><th>同行／備註</th><th class="r">人數</th><th></th></tr>${yes.map(p=>row(p,true)).join('')}
+      <tr><td colspan="2"><b>合計</b></td><td class="r num"><b>${head}</b></td><td></td></tr></table>`:'<p class="muted">還沒有人報名。</p>'}</div>
+    <div class="card"><h2>❌ 不參加</h2>${no.length?`<table>${no.map(p=>row(p,false)).join('')}</table>`:'<p class="muted">沒有。</p>'}</div>
+    ${roster.length?`<div class="card"><h2>⏳ 還沒填（${notYet.length} 人）</h2>${notYet.length?`<div class="chips">${notYet.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div>`:'<p class="muted">全部都填了 🎉</p>'}</div>`:''}`;
+  $('#signupStats').querySelectorAll('[data-delsu]').forEach(b => b.onclick = async () => {
+    if(!confirm('刪除這筆報名？')) return;
+    try{ await apiPost('deleteOrder',{id:b.dataset.delsu}); toast('已刪除'); await refresh(); }catch(e){ toast(e.message) }
+  });
+}
+
 $('#btnRefresh').onclick = () => refresh().then(()=>toast('已更新'));
 $('#btnCopy').onclick = () => {
   const st = curStore(); if(!st) return;
+  if(st.type==='signup'){
+    const yes = orders.filter(o=>o.items[0]?.name==='參加'), no = orders.filter(o=>o.items[0]?.name!=='參加');
+    let t = `【${st.name}】${R().title||''} 報名結果\n參加：${yes.length} 人報名，共 ${yes.reduce((a,o)=>a+(o.items[0].qty||1),0)} 人（含同行）\n`;
+    yes.forEach(o => { const c=o.items[0]; t += `・${o.name}${c.extra?` +${c.extra}`:''}${c.note?`（${c.note}）`:''}\n`; });
+    t += `\n不參加：${no.length} 人\n` + no.map(o=>`・${o.name}`).join('\n');
+    const roster = (st.roster||[]).filter(Boolean), filled = new Set(orders.map(o=>o.name));
+    const notYet = roster.filter(n=>!filled.has(n));
+    if(roster.length) t += `\n\n還沒填：${notYet.length ? notYet.join('、') : '無'}`;
+    navigator.clipboard.writeText(t).then(()=>toast('已複製，可貼到 LINE'), ()=>{ prompt('請手動複製：', t) });
+    return;
+  }
   const map = new Map(); let qty=0, total=0;
   orders.forEach(o=>o.items.forEach(c=>{ const k=c.name+(optText(c)?' '+optText(c):''); map.set(k,(map.get(k)||0)+c.qty); qty+=c.qty; total+=c.price*c.qty; }));
   const byP = new Map(); orders.forEach(o=>byP.set(o.name,(byP.get(o.name)||0)+o.total));
@@ -836,7 +940,7 @@ function renderAdmin(){
       <div class="thumb" data-edit="${s.id}">${s.photos?.length ? imgTag(s.photos[0]) : `<div class="nophoto">📷<br>還沒有照片</div>`}
         ${s.photos?.length>1?`<span class="cnt">${s.photos.length} 張</span>`:''}</div>
       <div class="sbody">
-        <div class="sname">${s.type==='drink'?'🧋':'🍱'} ${esc(s.name)}</div>
+        <div class="sname">${typeEmoji(s.type)} ${esc(s.name)}</div>
         <div class="row" style="margin-top:8px">
           ${active ? `<span class="pill">開團中</span>` : `<button class="btn sm" data-open="${s.id}">開團</button>`}
           <button class="btn ghost sm" data-edit="${s.id}">編輯</button>
@@ -884,28 +988,33 @@ function openStoreSheet(id){
   const sh = $('#sheet');
   const draw = () => {
     sh.innerHTML = `
-      <h3 style="margin-bottom:6px">${orig?'編輯店家':'新增店家'}</h3>
-      <label class="f">店名</label>
-      <input id="sName" value="${esc(d.name)}" placeholder="例如：50嵐、悟饕池上便當">
+      <h3 style="margin-bottom:6px">${orig?'編輯':'新增店家或報名活動'}</h3>
+      <label class="f">店名／活動名稱</label>
+      <input id="sName" value="${esc(d.name)}" placeholder="例如：50嵐、悟饕池上便當、尾牙報名">
       <label class="f">類型</label>
       <div class="chips" id="sType">
         <button class="chip ${d.type==='drink'?'on':''}" data-v="drink">🧋 飲料（選甜度冰塊）</button>
         <button class="chip ${d.type==='meal'?'on':''}" data-v="meal">🍱 餐點（選飯量）</button>
+        <button class="chip ${d.type==='signup'?'on':''}" data-v="signup">📝 報名（參加／不參加）</button>
       </div>
-      <label class="f">菜單照片 <span class="muted">（可以一次選好幾張）</span></label>
+      <label class="f">${d.type==='signup'?'活動海報或公告照片 <span class="muted">（可不放）</span>':'菜單照片 <span class="muted">（可以一次選好幾張）</span>'}</label>
       <div class="pgrid">
         ${d.photos.map((p,i)=>`<div class="pcell">${imgTag(p)}<button class="pdel" data-pdel="${i}">✕</button></div>`).join('')}
         <label class="pcell padd">📷<span>${d.photos.length?'再加一張':'拍照／選照片'}</span><input type="file" id="sFile" accept="image/*" multiple class="hidden"></label>
       </div>
-      ${d.photos.length?`<label class="btn ghost sm" style="display:inline-block;margin-top:10px">🔄 菜單改版了？換新菜單（取代舊照片和品項）<input type="file" id="sReplace" accept="image/*" multiple class="hidden"></label>`:''}
+      ${d.photos.length && d.type!=='signup'?`<label class="btn ghost sm" style="display:inline-block;margin-top:10px">🔄 菜單改版了？換新菜單（取代舊照片和品項）<input type="file" id="sReplace" accept="image/*" multiple class="hidden"></label>`:''}
       <div id="itemsEditor"></div>
-      <details class="adv">
+      ${d.type==='signup' ? `<details class="adv" open>
+        <summary>應填名單（可不填）</summary>
+        <label class="f">一行一個名字。填了之後，統計頁會列出「還沒填」的人</label>
+        <textarea id="sRoster" placeholder="Ann&#10;小美&#10;阿明">${esc((d.roster||[]).join('\n'))}</textarea>
+      </details>` : `<details class="adv">
         <summary>甜度／冰塊／飯量選項（可不改）</summary>
         ${d.type==='drink' ? `
           <label class="f">甜度選項（用逗號分隔）</label><input id="sSugar" value="${esc(d.sugar.join(','))}">
           <label class="f">冰塊選項（用逗號分隔）</label><input id="sIce" value="${esc(d.ice.join(','))}">` : `
           <label class="f">飯量選項（用逗號分隔）</label><input id="sRice" value="${esc(d.rice.join(','))}">`}
-      </details>
+      </details>`}
       <div class="row" style="margin-top:18px;justify-content:space-between">
         ${orig?`<button class="btn bad sm" id="sDel">刪除這間店</button>`:'<span></span>'}
         <div class="row"><button class="btn ghost" id="sCancel">取消</button><button class="btn ok" id="sSave">儲存</button></div>
@@ -916,8 +1025,9 @@ function openStoreSheet(id){
       if($('#sSugar')) d.sugar = sp($('#sSugar').value);
       if($('#sIce')) d.ice = sp($('#sIce').value);
       if($('#sRice')) d.rice = sp($('#sRice').value);
+      if($('#sRoster')) d.roster = $('#sRoster').value.split('\n').map(x=>x.trim()).filter(Boolean);
     };
-    $('#sType').onclick = e => { const b=e.target.closest('.chip'); if(!b) return; keep(); d.type=b.dataset.v; const open=sh.querySelector('details').open; draw(); sh.querySelector('details').open=open; };
+    $('#sType').onclick = e => { const b=e.target.closest('.chip'); if(!b) return; keep(); d.type=b.dataset.v; const open=sh.querySelector('details').open; draw(); sh.querySelector('details').open = open || d.type==='signup'; };
     sh.querySelectorAll('[data-pdel]').forEach(b => b.onclick = () => { keep(); d.photos.splice(+b.dataset.pdel,1); draw(); });
     $('#sFile').onchange = async e => {
       keep();
@@ -925,8 +1035,8 @@ function openStoreSheet(id){
       toast('照片處理中…', 4000);
       const added = [];
       for(const f of files){ try{ const p = await compressImage(f); d.photos.push(p); added.push(p); }catch(err){ toast(err.message) } }
-      draw(); toast(`已加入 ${added.length} 張，開始辨識品項`);
-      if(added.length) runOcr(added, false);
+      draw(); toast(d.type==='signup' ? `已加入 ${added.length} 張` : `已加入 ${added.length} 張，開始辨識品項`);
+      if(added.length && d.type!=='signup') runOcr(added, false);
     };
     if($('#sReplace')) $('#sReplace').onchange = async e => {
       keep();
@@ -942,6 +1052,7 @@ function openStoreSheet(id){
     /* 品項清單（辨識結果，可修改） */
     const drawItems = () => {
       const box = $('#itemsEditor'); if(!box) return;
+      if(d.type==='signup'){ box.innerHTML = ''; return; }
       const two = d.type==='drink';
       box.innerHTML = `
         <label class="f">品項按鈕 <span class="muted">（從照片自動辨識，讀錯的可以直接改或按 ✕ 刪掉）</span></label>
@@ -956,7 +1067,15 @@ function openStoreSheet(id){
         <div class="row" style="margin-top:8px">
           <button class="btn ghost sm" id="iAdd">＋ 新增一項</button>
           ${d.photos.length?`<button class="btn ghost sm" id="iOcr" ${ocrBusy?'disabled':''}>🔍 ${d.items.length?'重新':''}辨識全部照片</button>`:''}
+          <button class="btn ghost sm" id="iPaste">📋 貼上文字清單</button>
           ${d.items.length?`<button class="btn ghost sm" id="iClear">清空</button>`:''}
+        </div>
+        <div id="pasteBox" class="hidden" style="margin-top:10px">
+          <textarea id="pasteText" placeholder="一行一個：品名 價格（飲料可再加大杯價）&#10;高麗菜水餃(10粒) 65&#10;珍珠奶茶 50 60"></textarea>
+          <div class="row" style="margin-top:6px">
+            <button class="btn sm" id="pasteAdd">加到清單</button>
+            <button class="btn ghost sm" id="pasteReplace">取代整份清單</button>
+          </div>
         </div>`;
       box.querySelectorAll('tr[data-i] input').forEach(inp => inp.oninput = () => {
         const it = d.items[+inp.closest('tr').dataset.i], f = inp.dataset.f;
@@ -965,6 +1084,13 @@ function openStoreSheet(id){
       box.querySelectorAll('[data-rmi]').forEach(b => b.onclick = () => { d.items.splice(+b.dataset.rmi,1); drawItems(); });
       $('#iAdd').onclick = () => { d.items.push({id:uid('i'), name:'', price:null, priceL:null}); drawItems(); const ins = box.querySelectorAll('tr[data-i] input[data-f=name]'); ins[ins.length-1].focus(); };
       if($('#iOcr')) $('#iOcr').onclick = () => { if(!d.items.length || confirm('重新辨識會取代目前的品項清單，確定？')) runOcr(d.photos, true); };
+      $('#iPaste').onclick = () => { $('#pasteBox').classList.toggle('hidden'); $('#pasteText').focus(); };
+      const pasteParse = () => $('#pasteText').value.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+        const m = l.match(/^(.+?)[\s,，]+\$?(\d+)(?:[\s,，\/]+\$?(\d+))?\s*$/);
+        return m ? {id:uid('i'), name:m[1].trim(), price:+m[2], priceL:m[3]?+m[3]:null} : null;
+      }).filter(Boolean);
+      $('#pasteAdd').onclick = () => { const n = pasteParse(); d.items.push(...n); drawItems(); toast(`加入 ${n.length} 項，記得按儲存`); };
+      $('#pasteReplace').onclick = () => { const n = pasteParse(); if(!n.length) return; if(d.items.length && !confirm('取代目前整份清單？')) return; d.items = n; drawItems(); toast(`共 ${n.length} 項，記得按儲存`); };
       if($('#iClear')) $('#iClear').onclick = () => { if(confirm('清空所有品項？')){ d.items = []; drawItems(); } };
     };
     drawItems();
@@ -977,7 +1103,7 @@ function openStoreSheet(id){
     };
     $('#sSave').onclick = async () => {
       keep();
-      if(!d.name){ toast('請填店名'); $('#sName').focus(); return; }
+      if(!d.name){ toast('請填名稱'); $('#sName').focus(); return; }
       if(ocrBusy){ toast('還在辨識中，請稍等'); return; }
       d.items = d.items.filter(i => i.name && i.name.trim() && (i.price || i.priceL)).map(i => ({...i, name:i.name.trim()}));
       const btn = $('#sSave'); btn.disabled = true;
